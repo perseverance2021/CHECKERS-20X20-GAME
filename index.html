@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Checkers</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="wrap">
+    <h1>Checkers</h1>
+    <div class="status-bar" id="status">Loading…</div>
+    <div class="settings-grid">
+      <div class="mode-row">
+        <label for="gameMode">Game mode</label>
+        <select id="gameMode" aria-label="Game mode">
+          <option value="pvp">Player vs player</option>
+          <option value="pvc">Player vs computer (you are red)</option>
+          <option value="cvc">Computer vs computer</option>
+        </select>
+      </div>
+      <div class="mode-row">
+        <label for="boardTheme">Board theme</label>
+        <select id="boardTheme" aria-label="Board theme">
+          <option value="midnight">Midnight wood</option>
+          <option value="classic">Classic green</option>
+          <option value="marble">Marble slate</option>
+          <option value="sunset">Sunset rose</option>
+          <option value="forest">Forest moss</option>
+        </select>
+      </div>
+      <div class="mode-row">
+        <label for="gridSize">Board grid</label>
+        <select id="gridSize" aria-label="Number of squares per side">
+          <optgroup label="Compact">
+            <option value="4">4 × 4 (2 pieces each)</option>
+            <option value="6">6 × 6 (6 pieces each)</option>
+          </optgroup>
+          <optgroup label="Standard">
+            <option value="8" selected>8 × 8 (12 pieces each)</option>
+            <option value="10">10 × 10 (20 pieces each)</option>
+            <option value="12">12 × 12 (30 pieces each)</option>
+          </optgroup>
+          <optgroup label="Large">
+            <option value="14">14 × 14 (42 pieces each)</option>
+            <option value="16">16 × 16 (56 pieces each)</option>
+            <option value="18">18 × 18 (72 pieces each)</option>
+            <option value="20">20 × 20 (90 pieces each)</option>
+          </optgroup>
+        </select>
+      </div>
+      <div class="mode-row board-size-row">
+        <label for="boardDisplayWidth">Display width</label>
+        <input
+          type="range"
+          id="boardDisplayWidth"
+          min="260"
+          max="960"
+          step="10"
+          value="440"
+          aria-label="Maximum board width on screen in pixels"
+          aria-valuemin="260"
+          aria-valuemax="960"
+        />
+        <span class="size-value" id="boardDisplayWidthValue" aria-hidden="true">440 px</span>
+      </div>
+    </div>
+    <div class="board-outer">
+      <div class="board" id="board" aria-label="Checkers board"></div>
+    </div>
+    <div class="controls">
+      <button type="button" id="newGame">New game</button>
+    </div>
+    <p class="help" id="helpText">
+      Red moves first (up the board). Click a piece, then a highlighted square. Jumps are mandatory when available;
+      multi-jumps are completed in one turn after you pick the first landing square.
+    </p>
+  </div>
+
+  <script src="./script.js"></script>
+</body>
+</html>
